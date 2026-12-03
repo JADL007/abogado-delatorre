@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abogado De La Torre | Baja California</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .hero {
+      position: relative;
+      background: url("banner.png") center/cover no-repeat;
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px 16px;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+    }
+    .hero-content {
+      position: relative;
+      max-width: 720px;
+    }
+    .badge {
+      display: inline-block;
+      background: #d97706;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.05em;
+    }
+    h1 { margin: 6px 0; font-size: 2rem; }
+    .sub { color: #e2e8f0; margin-bottom: 18px; }
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-mail { background: #f59e0b; color: #111827; }
+
+    .container {
+      max-width: 760px;
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h2 { margin-top: 0; font-size: 1.2rem; }
+    .info-line { margin: 6px 0; color: #cbd5e1; }
+    #mensajes {
+      margin-top: 14px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px;
+      min-height: 110px;
+      max-height: 240px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    form {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+    }
+    button {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: none;
+      background: #2563eb;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .aviso {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <span class="badge">EN BAJA CALIFORNIA</span>
+      <h1>Contacta al Abogado De La Torre</h1>
+      <p class="sub">Atención y orientación legal en Baja California</p>
+      <div class="actions">
+        <a class="btn btn-wa" href="https://wa.me/5216862130915" target="_blank" rel="noopener">
+          WhatsApp: (686)-213-0915
+        </a>
+        <a class="btn btn-mail" href="mailto:abogacialatorre@aol.com">
+          abogacialatorre@aol.com
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Datos de contacto</h2>
+      <p class="info-line"><strong>Ubicación:</strong> Baja California</p>
+      <p class="info-line"><strong>Teléfono / WhatsApp:</strong> (686)-213-0915</p>
+      <p class="info-line"><strong>Correo electrónico:</strong> abogacialatorre@aol.com</p>
+    </section>
+
+    <section class="card" style="margin-top: 18px;">
+      <h2>Asistente inicial de orientación</h2>
+      <div id="mensajes">Escribe tu duda general para orientarte antes de contactar al despacho.</div>
+
+      <form id="chatForm">
+        <input id="pregunta" type="text" placeholder="Ej. ¿Cómo agendar una consulta?" required />
+        <button type="submit">Enviar</button>
+      </form>
+      <p class="aviso">
+        Aviso: Este asistente ofrece orientación general automatizada y no sustituye asesoría jurídica formal.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById("chatForm");
+    const input = document.getElementById("pregunta");
+    const box = document.getElementById("mensajes");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const texto = input.value.trim();
+      if (!texto) return;
+
+      box.textContent += `\n\nTú: ${texto}\nAsistente: Pensando...`;
+      input.value = "";
+
+      try {
+        // Reemplaza esta URL por tu backend/función que llama a OpenRouter con "openrouter/free"
+        const res = await fetch("TU_ENDPOINT_BACKEND", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model: "openrouter/free",
+            messages: [
+              {
+                role: "system",
+                content: "Eres un asistente inicial para el despacho de Abogado De La Torre en Baja California. Teléfono/WhatsApp: (686)-213-0915, correo: abogacialatorre@aol.com. Responde en español de forma clara y breve, sin dar asesoría legal definitiva."
+              },
+              { role: "user", content: texto }
+            ]
+          })
+        });
+
+        const data = await res.json();
+        const respuesta = data.choices?.[0]?.message?.content || data.reply || "Sin respuesta por ahora.";
+        box.textContent = box.textContent.replace(/Asistente: Pensando\.\.\.$/, `Asistente: ${respuesta}`);
+      } catch (err) {
+        box.textContent = box.textContent.replace(
+          /Asistente: Pensando\.\.\.$/,
+          "Asistente: No se pudo conectar con el servicio. Puedes escribir directo a WhatsApp (686)-213-0915 o a abogacialatorre@aol.com."
+        );
+      }
+    });
+  </script>
+</body>
+</html>
